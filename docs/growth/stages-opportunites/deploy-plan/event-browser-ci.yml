@@ -40,3 +40,12 @@ jobs:
       - name: Run unchanged event harness in disposable environment
         shell: pwsh
         run: node docs/growth/stages-opportunites/deploy-plan/event-browser-launcher.cjs docs/growth/proposer-evenement/e2e_full.js
+      - name: Upload event browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-browser-evidence
+          if-no-files-found: warn
+          path: |
+            docs/growth/proposer-evenement/results-e2e-full.json
+            docs/growth/proposer-evenement/captures/*.png
