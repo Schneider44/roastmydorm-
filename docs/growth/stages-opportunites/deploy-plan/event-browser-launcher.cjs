@@ -15,7 +15,7 @@ Module._load = function (request, parent, isMain) {
 
 const originalListen = net.Server.prototype.listen;
 net.Server.prototype.listen = function (...args) {
-  if (args[0] === 63534) args[0] = Number(process.env.EVENT_E2E_PORT || 49152);
+  if (args[0] === 63534) args[0] = Number(process.env.EVENT_E2E_PORT || 49200);
   return originalListen.apply(this, args);
 };
 

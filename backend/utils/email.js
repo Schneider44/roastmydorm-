@@ -1043,5 +1043,7 @@ module.exports = {
   sendHousingRequestReservedEmail,
   sendHousingRequestUnreachableEmail,
   sendHousingRequestLandlordHandoffEmail,
-  sendHousingRequestAdminDeliveryFailureEmail
+  sendHousingRequestAdminDeliveryFailureEmail,
+  // Shared by isolated submission mailers. Existing callers remain unchanged.
+  _sendEmail
 };

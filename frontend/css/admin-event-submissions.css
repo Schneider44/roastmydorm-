@@ -1,0 +1,73 @@
+/* Admin tab "Demandes d'événements" (js/admin-event-submissions.js). Reuses the dashboard's own classes (stats-row, mini-stat, page-toolbar, data-table, status-badge, pagination)
+   and the tokens of the form dialog (.bha-sheet, css/admin-beyond.css), so light and dark themes follow the existing design. */
+.beyond-page--subs > .bha-head, .beyond-page--subs > #bha-stats, .beyond-page--subs > .page-toolbar, .beyond-page--subs > .data-table-container, .beyond-page--subs > .pagination { display: none; }
+.bha-tabs .tab-btn { position: relative; }
+.bhs-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.bha-tabs .tab-btn.active .bhs-count { background: #fff; color: #047857; }
+.bhs-root .bha-head p { max-width: 70ch; }
+.bhs-root .stats-row { margin-bottom: 16px; }
+.bhs-stat { cursor: pointer; text-align: left; font: inherit; color: inherit; border: 1px solid var(--border-color, #e2e8f0); background: var(--bg-card, #fff); }
+.bhs-stat.is-on { outline: 2px solid var(--primary, #6366f1); outline-offset: 0; }
+.bhs-stat:focus-visible { outline: 2px solid var(--primary, #6366f1); outline-offset: 2px; }
+.bhs-ref { font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--text-secondary, #64748b); letter-spacing: 0.02em; }
+td .bhs-ref { margin-top: 2px; }
+
+/* detail dialog */
+.bhs-sheet { max-width: 1040px; }
+.bhs-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.bhs-top h2 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.bhs-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--bha-sub); }
+.bhs-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
+.bhs-sec { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--bha-line); }
+.bhs-cols .bhs-sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.bhs-h { margin: 0 0 8px; font-size: 0.98rem; font-weight: 700; color: var(--bha-ink); }
+.bhs-note { margin: 0 0 10px; font-size: 0.8rem; line-height: 1.45; color: var(--bha-sub); }
+.bhs-dl { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.bhs-dl dt { font-size: 0.8rem; font-weight: 600; color: var(--bha-sub); }
+.bhs-dl dd { margin: 0; overflow-wrap: anywhere; color: var(--bha-ink); }
+.bhs-dl dd a { color: var(--bha-focus); text-decoration: underline; }
+.bhs-pre { white-space: pre-wrap; }
+.bhs-quote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--bha-control); background: var(--bha-soft); border-radius: 0 8px 8px 0; }
+.bhs-poster .bha-frame { width: 100%; }
+.bhs-poster .bha-frame.is-zoomable { cursor: zoom-in; }
+.bhs-poster.is-large { position: relative; }
+.bhs-poster.is-large .bha-frame { cursor: zoom-out; }
+.bhs-noposter { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 14px; text-align: center; border: 1px dashed var(--bha-danger); border-radius: 12px; background: var(--bha-danger-bg); color: var(--bha-danger); font-size: 0.82rem; line-height: 1.4; }
+.bhs-noposter i { font-size: 1.6rem; }
+.bhs-sheet .bha-field textarea, .bhs-sheet .bha-field select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid var(--bha-control); border-radius: 8px; font: inherit; background-color: var(--bha-field); color: var(--bha-ink); }
+.bhs-sheet .bha-field textarea { resize: vertical; min-height: 4.5em; line-height: 1.45; }
+.bhs-sheet .bha-field textarea:focus-visible, .bhs-sheet .bha-field select:focus-visible, .bhs-sheet .bha-field input:focus-visible { outline: 2px solid var(--bha-focus); outline-offset: 1px; border-color: var(--bha-focus); }
+.bhs-sheet .bha-field input[type="checkbox"] { accent-color: var(--bha-focus); width: 18px; height: 18px; flex: 0 0 auto; }
+.bhs-sheet .btn-primary { background: var(--primary-dark, #4f46e5); }
+.bhs-sheet .btn:focus-visible { outline: 2px solid var(--bha-focus); outline-offset: 2px; }
+.bhs-sheet .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.bhs-done { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--bha-soft); border: 1px solid var(--bha-line); }
+.bhs-warn { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--bha-danger-bg); color: var(--bha-danger); font-size: 0.82rem; font-weight: 600; line-height: 1.4; }
+.bhs-decide { display: block; }
+.bhs-decide .bhs-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--bha-line); border-radius: 12px; background: var(--bha-soft); }
+.bhs-decide .bhs-card h4 { margin: 0; font-size: 0.92rem; }
+.bhs-decide .bhs-card .btn { align-self: flex-start; }
+.bhs-danger { color: var(--bha-danger); border-color: var(--bha-danger); }
+.bhs-tablewrap { overflow-x: auto; }
+.bhs-ntable { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.bhs-ntable th, .bhs-ntable td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--bha-line); vertical-align: middle; }
+.bhs-ntable th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--bha-sub); white-space: nowrap; }
+.bhs-ntable td { color: var(--bha-ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .bhs-cols { grid-template-columns: 1fr; }
+  .bhs-side { order: -1; }
+  .bhs-poster .bha-frame { max-width: 240px; }
+  .bhs-poster.is-large .bha-frame { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .bhs-dl { grid-template-columns: 1fr; gap: 2px; } .bhs-dl dd { margin-bottom: 8px; }
+  .bhs-top { flex-direction: column-reverse; }
+  .bhs-decide .bhs-card .btn { align-self: stretch; }
+  .bhs-ntable thead { display: none; } .bhs-ntable, .bhs-ntable tbody, .bhs-ntable tr, .bhs-ntable td { display: block; width: 100%; }
+  .bhs-ntable tr { padding: 8px 0; border-bottom: 1px solid var(--bha-line); } .bhs-ntable td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 0; text-align: right; }
+  .bhs-ntable td[data-label]::before { content: attr(data-label); font-weight: 600; color: var(--bha-sub); text-align: left; flex: 0 0 auto; }
+}
+
+/* three tabs no longer fit one line on a phone: they wrap instead of widening the page */
+.bha-tabs { flex-wrap: wrap; }
+@media (max-width: 640px) { .bha-tabs .tab-btn { flex: 1 1 auto; padding: 10px 12px; font-size: 0.9rem; } }

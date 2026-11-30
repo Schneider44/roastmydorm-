@@ -40,6 +40,15 @@ jobs:
       - name: Run unchanged event harness in disposable environment
         shell: pwsh
         run: node docs/growth/stages-opportunites/deploy-plan/event-browser-launcher.cjs docs/growth/proposer-evenement/e2e_full.js
+      - name: Run opportunity harness in disposable environment
+        if: always()
+        shell: pwsh
+        run: |
+          $env:OPPORTUNITY_E2E_PORT = '49201'
+          $output = node docs/growth/stages-opportunites/deploy-plan/event-browser-launcher.cjs docs/growth/proposer-opportunite/e2e_full.js 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | Tee-Object -FilePath docs/growth/proposer-opportunite/results-e2e-full.log
+          if ($exitCode -ne 0) { exit $exitCode }
       - name: Upload event browser evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -49,3 +58,10 @@ jobs:
           path: |
             docs/growth/proposer-evenement/results-e2e-full.json
             docs/growth/proposer-evenement/captures/*.png
+      - name: Upload opportunity browser logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opportunity-browser-evidence
+          if-no-files-found: ignore
+          path: docs/growth/proposer-opportunite/results-e2e-full.log

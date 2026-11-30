@@ -307,6 +307,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background-
 .hr-empty-note{color:var(--text-secondary);font-size:13px}
 .hr-history-table td{font-size:13px;padding:6px 10px}
   </style>
+    <link rel="stylesheet" href="css/admin-beyond.css?v=20261116a">
+    <link rel="stylesheet" href="css/admin-event-submissions.css?v=20261121a">
 </head>
 <body>
   <!-- Login Overlay -->
@@ -399,6 +401,12 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background-
               <i class="fas fa-house-circle-check"></i>
               <span>Demandes de logement</span>
               <span class="badge" id="housing-requests-badge" style="display:none">0</span>
+            </a>
+          </li>
+          <li class="nav-item" data-page="beyond">
+            <a href="#beyond">
+              <i class="fas fa-compass"></i>
+              <span>Beyond Housing</span>
             </a>
           </li>
           <li class="nav-item" data-page="reports">
@@ -1492,6 +1500,42 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background-
     </div>
   </div>
 
+  <!-- Beyond Housing Page (student events and opportunities, js/admin-beyond.js) -->
+        <section class="page beyond-page" id="beyond-page">
+          <div class="bha-head">
+            <h2 id="bha-heading">Gestion des événements étudiants</h2>
+            <p id="bha-sub">Seul l'administrateur ajoute, modifie, publie et supprime les événements. Les propositions du public sont examinées dans l'onglet « Demandes d'événements ».</p>
+          </div>
+          <div class="bha-tabs" role="tablist" aria-label="Type de contenu">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-bha-tab="events">Événements étudiants</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bha-tab="opportunities">Opportunités</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bha-tab="submissions">Demandes d’événements</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bha-tab="oppsubmissions">Demandes d’opportunités</button>
+          </div>
+          <div class="stats-row" id="bha-stats"></div>
+          <div class="page-toolbar">
+            <div class="toolbar-left">
+              <div class="search-filter"><i class="fas fa-search"></i><input type="text" id="bha-search" placeholder="Titre, organisateur..." aria-label="Rechercher"></div>
+              <select id="bha-status" class="filter-select" aria-label="Statut">
+                <option value="">Tous les statuts</option><option value="draft">Brouillons</option><option value="pending_review">En attente de relecture</option><option value="published">Publiés</option><option value="rejected">Rejetés</option><option value="expired">Expirés</option>
+              </select>
+            </div>
+            <div class="toolbar-right"><button type="button" class="btn btn-primary" id="bha-new">Nouvel événement</button></div>
+          </div>
+          <div class="data-table-container">
+            <table class="data-table" id="bha-table">
+              <thead><tr><th>Titre</th><th id="bha-main-col">Organisateur</th><th>Catégorie</th><th id="bha-date-col">Date</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="bha-rows"><tr><td colspan="6" class="loading-row">Chargement...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="bha-pagination">
+            <button type="button" class="pagination-btn" id="bha-prev" disabled aria-label="Page précédente"><i class="fas fa-chevron-left"></i></button>
+            <span class="pagination-info">Page <span id="bha-page">1 / 1</span></span>
+            <button type="button" class="pagination-btn" id="bha-next" aria-label="Page suivante"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="bha-modal" id="bha-modal"></div>
+        </section>
+
   <!-- Signaler Detail Modal -->
   <div class="modal" id="report-modal">
     <div class="modal-content">
@@ -1552,6 +1596,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background-
 
   <!-- Scripts -->
   <script src="/js/admin.js"></script>
+  <script src="js/admin-beyond.opportunities.js?v=20261129a"></script>
+<script src="js/admin-event-submissions.js?v=20261121a"></script>
+<script src="js/admin-opportunity-submissions.js?v=20261130a"></script>
   <script src="js/analytics-config.js"></script>
     <script src="js/analytics.js"></script>
     <script src="js/lang-switcher.js"></script>

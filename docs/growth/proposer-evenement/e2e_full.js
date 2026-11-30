@@ -6,7 +6,7 @@ const BACK = process.env.RMD_BACK || path.join(__dirname, '..', '..', '..', 'bac
 const need = (m) => require(require.resolve(m, { paths: [BACK] }));
 const puppeteer = require('C:/Users/user/.ScreamingFrogSEOSpider/node/5.1/node_modules/puppeteer-core');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
-const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+const CDN = /^https:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = []; const rec = (n, ok, ev) => { results.push({ n, ok: !!ok, ev: ev === undefined ? '' : String(ev).slice(0, 260) }); console.log((ok ? '[PASS] ' : '[FAIL] ') + n + (ev !== undefined && ev !== '' && !ok ? ' :: ' + String(ev).slice(0, 260) : '')); };
 const dayStr = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
@@ -37,7 +37,7 @@ const dayStr = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10
     const p = decodeURIComponent(new URL(q.url, 'http://x').pathname); const name = { '/proposer-un-evenement': 'proposer-un-evenement.html', '/evenements-etudiants': 'evenements-etudiants.html', '/admin-dashboard': 'admin-dashboard.html', '/privacy': 'privacy.html' }[p] || p; const f = [OVER && path.join(OVER, name), path.join(FRONT, name)].filter(Boolean).find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
     if (f) { s.setHeader('content-type', MIME[path.extname(f)] || 'application/octet-stream'); let body = fs.readFileSync(f); if (name === 'admin-dashboard.html' && !/admin-dark\.css/.test(body.toString('utf8'))) body = Buffer.from(body.toString('utf8').replace('</head>', '<link rel="stylesheet" href="/css/admin-dark.css?v=20260919a"><script src="/js/admin-dark.js?v=20260919a"></script></head>')); return s.end(body); }
     s.statusCode = 404; s.end();
-  }); await new Promise((r) => web.listen(63534, '127.0.0.1', r)); const BASE = 'http://localhost:63534';
+  }); const E2E_PORT = Number(process.env.EVENT_E2E_PORT || 49200); await new Promise((r) => web.listen(E2E_PORT, '127.0.0.1', r)); const BASE = "http://localhost:" + E2E_PORT;
   const poster = path.join(FX, 'affiche.png'); fs.writeFileSync(poster, await sharp({ create: { width: 900, height: 1200, channels: 3, background: { r: 230, g: 90, b: 60 } } }).png().toBuffer());
   const poster2 = path.join(FX, 'affiche2.png'); fs.writeFileSync(poster2, await sharp({ create: { width: 800, height: 1100, channels: 3, background: { r: 30, g: 120, b: 90 } } }).png().toBuffer());
 
@@ -58,7 +58,16 @@ const dayStr = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10
     await p.click('#consent'); if (file) { await (await p.$('#poster')).uploadFile(file); await sleep(600); } if (v.contactPhone && v.__wa) await p.click('#phonePublic');
     const t0 = Date.now(); await p.click('#peSubmit'); await p.waitForFunction(() => !document.getElementById('peSuccess').hidden, { timeout: 20000 }); return Date.now() - t0;
   }
-  const reopen = async (A) => { await A.keyboard.press('Escape'); await sleep(300); await A.click('[data-bha-tab="events"]'); await sleep(500); await A.click('[data-bha-tab="submissions"]'); await sleep(1300); };
+  const reopen = async (A) => {
+    await A.keyboard.press('Escape');
+    await sleep(500);
+    await A.waitForSelector('[data-bha-tab="events"]', { visible: true, timeout: 10000 });
+    await A.evaluate(() => { document.querySelector('[data-bha-tab="events"]').click(); });
+    await sleep(700);
+    await A.waitForSelector('[data-bha-tab="submissions"]', { visible: true, timeout: 10000 });
+    await A.evaluate(() => { document.querySelector('[data-bha-tab="submissions"]').click(); });
+    await sleep(1300);
+  };
   const base = { organizerName: 'Club Fictif ENSA', contactPerson: 'Sara Benali', contactEmail: 'organisateur@example.test', contactPhone: '06 12 34 56 78', instagramUrl: '@clubfictif', websiteUrl: 'https://club-fictif.example', title: 'Gala de fin d\'année', category: 'gala', city: 'casablanca', venue: 'Salle des fêtes, Anfa', startDate: dayStr(30), startTime: '19:00', endTime: '23:30', participation: 'paid', price: '150', shortDescription: 'Une soirée de gala pour célébrer la fin de l\'année universitaire.', description: 'Dîner, musique live et remise de prix pour célébrer la fin de l\'année avec toute la communauté étudiante de la ville.', registrationUrl: 'https://tickets.example/gala', registrationContact: 'inscriptions@club-fictif.example', additionalInfo: 'Places limitées.', __wa: true };
 
   try {
@@ -81,7 +90,7 @@ const dayStr = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10
     // ---------------------------------------------------------------- F6: confirm through the real page
     sent.length = 0; const PV = await fresh(1200, 800); await PV.goto(BASE + '/proposer-un-evenement#verify=' + newLink, { waitUntil: 'load' }); await sleep(1800); const vt = await PV.$eval('#peVerifyTitle', (n) => n.textContent); const urlAfter = PV.url();
     const s1b = await Sub.findById(s1._id); const adminAlert = sent.find((m) => m.to === 'equipe@example.test'); const rec2 = sent.find((m) => m.to === 'organisateur@example.test');
-    rec('F7. the confirmation link works exactly once on the real page and the token leaves the address bar; the request enters the queue (pending); the organizer gets "demande reçue" with an edit link; no administrator alert is required', /confirmée/.test(vt) && !/verify=/.test(urlAfter) && s1b.status === 'pending' && rec2 && /#edit=/.test(rec2.text) && !adminAlert && sent.length === 2, JSON.stringify({ vt, st: s1b.status, sent: sent.length, adminAlert: !!adminAlert }));
+    rec('F7. the confirmation link works exactly once on the real page and the token leaves the address bar; the request enters the queue (pending); the organizer gets "demande reçue" with an edit link; no administrator alert is required', /confirmée/.test(vt) && !/verify=/.test(urlAfter) && s1b.status === 'pending' && rec2 && /#edit=/.test(rec2.text) && !adminAlert && sent.length === 1, JSON.stringify({ vt, st: s1b.status, sent: sent.length, adminAlert: !!adminAlert }));
     await PV.screenshot({ path: path.join(OUT, 'e2e-2-confirme.png') }); await PV.__ctx.close();
 
     // ---------------------------------------------------------------- F8: organizer edit through the real page

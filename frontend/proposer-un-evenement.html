@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposer un événement étudiant | RoastMyDorm</title>
+    <meta name="description" content="Vous organisez un événement étudiant au Maroc ? Proposez-le à l'équipe RoastMyDorm : elle l'examine avant toute publication.">
+    <meta name="robots" content="noindex, follow"> <!-- decision: this page and its confirmation states are never indexed -->
+    <link rel="canonical" href="https://www.roastmydorm.com/proposer-un-evenement">
+    <link rel="icon" type="image/png" href="/roastmydorm_logo-removebg-preview.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/roastmydorm-design-system.css?v=20260905c">
+    <link rel="stylesheet" href="/css/beyond.css?v=20261116a">
+    <link rel="stylesheet" href="/css/proposer-evenement.css?v=20261121c">
+    <link rel="stylesheet" href="/css/site-nav.css?v=20260919b">
+</head>
+<body class="rmd-body bh-page pe-page">
+<!-- The shared site navigation, exactly as on every other page (injected by this script). No banner, no hero: the form starts right below it. -->
+<script src="/js/site-nav.js?v=20260919b"></script>
+
+<main class="pe-main" id="contenu">
+    <header class="pe-intro">
+        <h1 id="peTitle">Proposer un événement <svg class="pe-spark" width="38" height="30" viewBox="0 0 38 30" aria-hidden="true" focusable="false"><path d="M4 26 12 17M16 20 22 8M26 22 36 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></h1>
+        <p class="pe-lead">Vous organisez un événement étudiant ? Faites-le découvrir à la communauté RoastMyDorm.</p>
+        <p class="pe-sub">Remplissez le formulaire ci-dessous. Notre équipe examinera votre proposition avant toute publication.</p>
+    </header>
+
+    <div class="pe-layout">
+        <div class="pe-col">
+            <!-- ======= FORM ======= -->
+            <form class="pe-card" id="peForm" novalidate aria-labelledby="peTitle" autocomplete="on">
+                <div class="pe-summary" id="peSummary" role="alert" tabindex="-1" hidden>
+                    <p class="pe-summary-title" id="peSummaryTitle"></p>
+                    <ul id="peSummaryList"></ul>
+                </div>
+
+                <!-- Edit mode only (address fragment #edit=...): which request is being modified, what the team asked, whether a poster is needed -->
+                <div class="pe-editbar" id="peEditBar" hidden>
+                    <p class="pe-editbar-top"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><strong>Modification de votre demande</strong><span class="pe-editbar-ref" id="peEditRef"></span><span class="pe-editbar-status" id="peEditStatus"></span></p>
+                    <div class="pe-editmsg" id="peEditMsg" hidden><p class="pe-editmsg-title">Message de l'équipe RoastMyDorm</p><p id="peEditMsgText"></p></div>
+                    <p class="pe-editneed" id="peEditNeedPoster" hidden><i class="fa-solid fa-image" aria-hidden="true"></i> L'équipe a besoin d'une affiche pour pouvoir publier votre événement : ajoutez-la dans la section « Affiche de l'événement ».</p>
+                    <p class="pe-hint">Votre adresse e-mail est déjà confirmée : elle ne peut pas être modifiée ici. Pour utiliser une autre adresse, envoyez une nouvelle demande.</p>
+                </div>
+
+                <!-- A. organizer -->
+                <fieldset class="pe-section">
+                    <legend>Informations sur l'organisateur</legend>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="organizerName">
+                            <label for="organizerName">Nom du club / association / organisation <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <input class="pe-input" id="organizerName" name="organizerName" type="text" maxlength="120" required aria-required="true" autocomplete="organization" placeholder="Ex. : Club Entrepreneuriat ENSA" aria-describedby="organizerName-count organizerName-err">
+                            <div class="pe-meta"><span class="pe-err" id="organizerName-err"></span><span class="pe-count" id="organizerName-count" data-for="organizerName" data-max="120"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="contactPerson">
+                            <label for="contactPerson">Nom du responsable <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="contactPerson" name="contactPerson" type="text" maxlength="120" autocomplete="name" placeholder="Ex. : Sara Benali" aria-describedby="contactPerson-err">
+                            <div class="pe-meta"><span class="pe-err" id="contactPerson-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="contactEmail">
+                            <label for="contactEmail">Adresse e-mail de contact <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <input class="pe-input" id="contactEmail" name="contactEmail" type="email" maxlength="160" required aria-required="true" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Ex. : contact@votreclub.ma" aria-describedby="contactEmail-hint contactEmail-err">
+                            <p class="pe-hint" id="contactEmail-hint">Nous y envoyons un lien de confirmation et la suite donnée à votre demande. Elle n'est jamais affichée publiquement.</p>
+                            <div class="pe-meta"><span class="pe-err" id="contactEmail-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="contactPhone">
+                            <label for="contactPhone">Numéro de téléphone / WhatsApp <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="contactPhone" name="contactPhone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="Ex. : 06 12 34 56 78" aria-describedby="contactPhone-err">
+                            <div class="pe-meta"><span class="pe-err" id="contactPhone-err"></span></div>
+                            <label class="pe-check" id="phonePublicWrap" for="phonePublic">
+                                <input type="checkbox" id="phonePublic" name="phonePublic" disabled aria-describedby="phonePublic-hint">
+                                <span>Afficher ce numéro publiquement pour que les étudiants puissent me contacter sur WhatsApp</span>
+                            </label>
+                            <p class="pe-hint" id="phonePublic-hint">Décoché, votre numéro reste privé. Coché, il apparaît dans un lien « Contacter l'organisateur » sur la page de l'événement.</p>
+                        </div>
+                    </div>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="instagramUrl">
+                            <label for="instagramUrl">Lien vers votre page Instagram <span class="pe-opt">(facultatif)</span></label>
+                            <div class="pe-icon-input"><i class="fa-brands fa-instagram" aria-hidden="true"></i><input class="pe-input" id="instagramUrl" name="instagramUrl" type="text" maxlength="200" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Ex. : @votreclub" aria-describedby="instagramUrl-err"></div>
+                            <div class="pe-meta"><span class="pe-err" id="instagramUrl-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="websiteUrl">
+                            <label for="websiteUrl">Site web <span class="pe-opt">(facultatif)</span></label>
+                            <div class="pe-icon-input"><i class="fa-solid fa-globe" aria-hidden="true"></i><input class="pe-input" id="websiteUrl" name="websiteUrl" type="url" maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Ex. : https://www.votreclub.ma" aria-describedby="websiteUrl-err"></div>
+                            <div class="pe-meta"><span class="pe-err" id="websiteUrl-err"></span></div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- B. event -->
+                <fieldset class="pe-section">
+                    <legend>Détails de l'événement</legend>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="title">
+                            <label for="title">Titre de l'événement <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <input class="pe-input" id="title" name="title" type="text" maxlength="120" required aria-required="true" placeholder="Ex. : Soirée Gala ENSA" aria-describedby="title-count title-err">
+                            <div class="pe-meta"><span class="pe-err" id="title-err"></span><span class="pe-count" id="title-count" data-for="title" data-max="120"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="category">
+                            <label for="category">Catégorie <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <select class="pe-input pe-select" id="category" name="category" required aria-required="true" aria-describedby="category-err">
+                                <option value="">Choisissez une catégorie</option>
+                                <option value="gala">Gala étudiant</option>
+                                <option value="party">Soirée &amp; fête</option>
+                                <option value="excursion">Excursion</option>
+                                <option value="activity">Activité</option>
+                                <option value="volunteering">Bénévolat &amp; volontariat</option>
+                            </select>
+                            <div class="pe-meta"><span class="pe-err" id="category-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="city">
+                            <label for="city">Ville <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <select class="pe-input pe-select" id="city" name="city" required aria-required="true" aria-describedby="city-err">
+                                <option value="">Choisissez une ville</option>
+                                <option value="casablanca">Casablanca</option>
+                                <option value="rabat">Rabat</option>
+                                <option value="marrakech">Marrakech</option>
+                                <option value="settat">Settat</option>
+                                <option value="other">Autre ville</option>
+                            </select>
+                            <div class="pe-meta"><span class="pe-err" id="city-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="venue">
+                            <label for="venue">Lieu / adresse <span class="pe-opt">(facultatif)</span></label>
+                            <div class="pe-icon-input"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><input class="pe-input" id="venue" name="venue" type="text" maxlength="160" placeholder="Ex. : Amphithéâtre A, Campus ENSA" aria-describedby="venue-hint venue-err"></div>
+                            <p class="pe-hint" id="venue-hint">Laissez vide si l'événement est en ligne ou si le lieu n'est pas encore confirmé.</p>
+                            <div class="pe-meta"><span class="pe-err" id="venue-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-row pe-cols-4">
+                        <div class="pe-field" data-field="startDate">
+                            <label for="startDate">Date de début <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <input class="pe-input" id="startDate" name="startDate" type="date" required aria-required="true" aria-describedby="startDate-err">
+                            <div class="pe-meta"><span class="pe-err" id="startDate-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="startTime">
+                            <label for="startTime">Heure de début <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <input class="pe-input" id="startTime" name="startTime" type="time" required aria-required="true" aria-describedby="startTime-err">
+                            <div class="pe-meta"><span class="pe-err" id="startTime-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="endDate">
+                            <label for="endDate">Date de fin <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="endDate" name="endDate" type="date" aria-describedby="endDate-err">
+                            <div class="pe-meta"><span class="pe-err" id="endDate-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="endTime">
+                            <label for="endTime">Heure de fin <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="endTime" name="endTime" type="time" aria-describedby="endTime-err">
+                            <div class="pe-meta"><span class="pe-err" id="endTime-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="participation">
+                            <label for="participation">Type de participation <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                            <select class="pe-input pe-select" id="participation" name="participation" required aria-required="true" aria-describedby="participation-err">
+                                <option value="">Choisissez</option>
+                                <option value="free">Gratuit</option>
+                                <option value="paid">Payant</option>
+                                <option value="registration_required">Inscription obligatoire</option>
+                                <option value="other">Autre (précisé dans la description)</option>
+                            </select>
+                            <div class="pe-meta"><span class="pe-err" id="participation-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="price" id="priceWrap" hidden>
+                            <label for="price">Prix (MAD) <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="price" name="price" type="number" min="0" max="100000" step="any" inputmode="decimal" placeholder="Ex. : 150" aria-describedby="price-err">
+                            <div class="pe-meta"><span class="pe-err" id="price-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-field" data-field="shortDescription">
+                        <label for="shortDescription">Description courte <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                        <textarea class="pe-input pe-textarea" id="shortDescription" name="shortDescription" rows="2" maxlength="250" required aria-required="true" placeholder="Une ou deux phrases pour donner envie (affichées sur la carte de l'événement)." aria-describedby="shortDescription-count shortDescription-err"></textarea>
+                        <div class="pe-meta"><span class="pe-err" id="shortDescription-err"></span><span class="pe-count" id="shortDescription-count" data-for="shortDescription" data-max="250"></span></div>
+                    </div>
+                    <div class="pe-field" data-field="description">
+                        <label for="description">Description complète <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr"> (obligatoire)</span></label>
+                        <textarea class="pe-input pe-textarea pe-tall" id="description" name="description" rows="6" maxlength="3000" required aria-required="true" placeholder="Objectif, programme, public concerné, tenue, informations pratiques… Vous pouvez séparer vos idées par des paragraphes." aria-describedby="description-count description-err"></textarea>
+                        <div class="pe-meta"><span class="pe-err" id="description-err"></span><span class="pe-count" id="description-count" data-for="description" data-max="3000"></span></div>
+                    </div>
+                </fieldset>
+
+                <!-- C. poster -->
+                <fieldset class="pe-section">
+                    <legend>Affiche de l'événement</legend>
+                    <div class="pe-existing" id="peExisting" hidden>
+                        <p><i class="fa-solid fa-lock" aria-hidden="true"></i> <strong>Une affiche est déjà enregistrée</strong> pour cette demande (elle reste privée). Choisissez un nouveau fichier ci-dessous pour la remplacer.</p>
+                        <label class="pe-check" for="removePoster"><input type="checkbox" id="removePoster" name="removePoster"><span>Retirer l'affiche enregistrée (sans la remplacer)</span></label>
+                    </div>
+                    <div class="pe-field" data-field="poster">
+                        <div class="pe-drop" id="peDrop">
+                            <input class="pe-file" id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="poster-hint poster-err">
+                            <label class="pe-drop-label" for="poster" id="peDropLabel">
+                                <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                <span class="pe-drop-title">Téléchargez l'affiche de votre événement</span>
+                                <span class="pe-drop-sub">PNG, JPG ou WebP · 5 Mo maximum · glissez-déposez ou cliquez</span>
+                            </label>
+                            <div class="pe-preview" id="pePreview" hidden>
+                                <div class="pe-preview-frame"><img id="pePreviewImg" alt="Aperçu de l'affiche choisie" width="300" height="400"></div>
+                                <div class="pe-preview-side">
+                                    <p class="pe-preview-name" id="pePreviewName"></p>
+                                    <p class="pe-preview-meta" id="pePreviewMeta"></p>
+                                    <div class="pe-preview-actions">
+                                        <button type="button" class="pe-btn-ghost" id="peReplace"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Remplacer</button>
+                                        <button type="button" class="pe-btn-ghost pe-btn-danger" id="peRemove"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Retirer</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="pe-hint" id="poster-hint">Recommandé : une affiche verticale ou carrée, lisible sur téléphone. Elle sera vérifiée, puis redimensionnée et convertie par nos soins ; elle reste privée tant que votre événement n'est pas publié.</p>
+                        <div class="pe-meta"><span class="pe-err" id="poster-err"></span></div>
+                    </div>
+                </fieldset>
+
+                <!-- D. registration -->
+                <fieldset class="pe-section">
+                    <legend>Inscription et contact</legend>
+                    <div class="pe-row pe-cols-2">
+                        <div class="pe-field" data-field="registrationUrl">
+                            <label for="registrationUrl">Lien d'inscription <span class="pe-opt">(facultatif)</span></label>
+                            <div class="pe-icon-input"><i class="fa-solid fa-link" aria-hidden="true"></i><input class="pe-input" id="registrationUrl" name="registrationUrl" type="url" maxlength="500" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Ex. : https://forms.gle/…" aria-describedby="registrationUrl-err"></div>
+                            <div class="pe-meta"><span class="pe-err" id="registrationUrl-err"></span></div>
+                        </div>
+                        <div class="pe-field" data-field="registrationContact">
+                            <label for="registrationContact">Contact pour les inscriptions <span class="pe-opt">(facultatif)</span></label>
+                            <input class="pe-input" id="registrationContact" name="registrationContact" type="text" maxlength="160" placeholder="Ex. : inscriptions@votreclub.ma" aria-describedby="registrationContact-err">
+                            <div class="pe-meta"><span class="pe-err" id="registrationContact-err"></span></div>
+                        </div>
+                    </div>
+                    <div class="pe-field" data-field="additionalInfo">
+                        <label for="additionalInfo">Informations complémentaires <span class="pe-opt">(facultatif)</span></label>
+                        <textarea class="pe-input pe-textarea" id="additionalInfo" name="additionalInfo" rows="3" maxlength="500" placeholder="Date limite d'inscription, places limitées, justificatifs demandés…" aria-describedby="additionalInfo-count additionalInfo-err"></textarea>
+                        <div class="pe-meta"><span class="pe-err" id="additionalInfo-err"></span><span class="pe-count" id="additionalInfo-count" data-for="additionalInfo" data-max="500"></span></div>
+                    </div>
+                    <p class="pe-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> RoastMyDorm ne gère ni les inscriptions ni les paiements : les étudiants s'inscrivent chez vous, via votre lien ou votre contact.</p>
+                </fieldset>
+
+                <!-- E. consent + anti-bot + submit -->
+                <div class="pe-consent">
+                    <div class="pe-field" data-field="consent">
+                        <label class="pe-check pe-check-main" for="consent">
+                            <input type="checkbox" id="consent" name="consent" required aria-required="true" aria-describedby="consent-err">
+                            <span>J'ai lu l'<a href="/privacy" target="_blank" rel="noopener">avis de confidentialité</a> et j'accepte que ces informations servent à examiner ma demande et à me répondre. <span class="pe-req" aria-hidden="true">*</span><span class="pe-sr">(obligatoire)</span></span>
+                        </label>
+                        <div class="pe-meta"><span class="pe-err" id="consent-err"></span></div>
+                    </div>
+                    <p class="pe-privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Votre e-mail, votre téléphone, votre Instagram et votre site web restent <strong>privés</strong> : seule l'équipe RoastMyDorm les voit. Seul le numéro WhatsApp peut devenir public, si vous cochez la case prévue plus haut.</span></p>
+                    <!-- honeypot: a field only a robot fills (hidden from people and assistive technology) -->
+                    <div class="pe-hp" aria-hidden="true"><label for="company_url">Ne pas remplir ce champ</label><input type="text" id="company_url" name="company_url" tabindex="-1" autocomplete="off"></div>
+                    <input type="hidden" id="formStartedAt" name="formStartedAt" value="">
+                    <div class="pe-progress" id="peProgress" hidden>
+                        <div class="pe-progress-top"><span id="peProgressText">Envoi en cours…</span><span id="peProgressPct">0 %</span></div>
+                        <div class="pe-progress-bar" role="progressbar" aria-labelledby="peProgressText" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="peProgressFill"></span></div>
+                    </div>
+                    <div class="pe-formerr" id="peFormErr" role="alert" hidden></div>
+                    <button type="submit" class="bh-btn pe-submit" id="peSubmit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span id="peSubmitText">Soumettre mon événement</span></button>
+                    <p class="pe-after">Notre équipe examine chaque proposition : l'envoi du formulaire ne garantit pas la publication.</p>
+                </div>
+                <noscript><p class="pe-formerr">Ce formulaire nécessite JavaScript. Sans lui, écrivez-nous à <a href="mailto:roastmydorm@gmail.com?subject=Je%20souhaite%20proposer%20un%20%C3%A9v%C3%A9nement">roastmydorm@gmail.com</a> avec les détails de votre événement.</p></noscript>
+            </form>
+
+            <!-- ======= SUCCESS ======= -->
+            <section class="pe-card pe-state" id="peSuccess" aria-labelledby="peSuccessTitle" hidden>
+                <div class="pe-state-icon pe-ok" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+                <h2 id="peSuccessTitle" tabindex="-1">Votre événement a bien été soumis !</h2>
+                <p>Merci de partager votre événement avec la communauté RoastMyDorm. Notre équipe va examiner votre demande. Vous recevrez une notification à l'adresse e-mail indiquée concernant la suite de votre demande.</p>
+                <div class="pe-callout">
+                    <p><strong>Dernière étape : confirmez votre adresse e-mail.</strong></p>
+                    <p>Nous venons d'envoyer un message à <strong id="peSuccessEmail"></strong>. Cliquez sur le lien qu'il contient : tant que votre adresse n'est pas confirmée, votre demande n'est pas examinée. Pensez à regarder vos courriers indésirables.</p>
+                </div>
+                <p class="pe-ref">Référence de votre demande : <strong id="peSuccessRef"></strong></p>
+                <div class="pe-resend">
+                    <p class="pe-small"><strong>Vous n'avez rien reçu ?</strong> Vérifiez vos courriers indésirables, puis demandez un nouvel e-mail (un envoi toutes les 5 minutes au maximum).</p>
+                    <button type="button" class="bh-btn bh-btn--ghost" id="peResend"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Renvoyer l'e-mail de confirmation</button>
+                    <p class="pe-small pe-resend-msg" id="peResendMsg" role="status" aria-live="polite"></p>
+                </div>
+                <p class="pe-small">L'envoi d'une proposition ne garantit pas sa publication.</p>
+                <div class="pe-state-actions">
+                    <a class="bh-btn" href="/evenements-etudiants">Retour aux événements</a>
+                    <button type="button" class="bh-btn bh-btn--ghost" id="peAnother">Proposer un autre événement</button>
+                </div>
+            </section>
+
+            <!-- ======= EDIT LINK: loading, invalid / expired / already processed ======= -->
+            <section class="pe-card pe-state" id="peEditState" aria-labelledby="peEditStateTitle" hidden>
+                <div class="pe-state-icon" id="peEditStateIcon" aria-hidden="true"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                <h2 id="peEditStateTitle" tabindex="-1">Ouverture de votre demande…</h2>
+                <p id="peEditStateText">Un instant, nous vérifions votre lien.</p>
+                <div class="pe-state-actions" id="peEditStateActions" hidden>
+                    <a class="bh-btn" href="/evenements-etudiants">Retour aux événements</a>
+                    <a class="bh-btn bh-btn--ghost" href="/proposer-un-evenement">Proposer un événement</a>
+                </div>
+            </section>
+
+            <!-- ======= EDIT SAVED ======= -->
+            <section class="pe-card pe-state" id="peEditDone" aria-labelledby="peEditDoneTitle" hidden>
+                <div class="pe-state-icon pe-ok" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+                <h2 id="peEditDoneTitle" tabindex="-1">Vos modifications ont été enregistrées</h2>
+                <p>Votre demande est de nouveau en attente d'examen par l'équipe RoastMyDorm. Vous recevrez un e-mail pour la suite.</p>
+                <p class="pe-ref">Référence de votre demande : <strong id="peEditDoneRef"></strong></p>
+                <p class="pe-small">Vous pouvez encore la modifier avec le lien de votre e-mail, tant qu'elle n'a pas été traitée.</p>
+                <div class="pe-state-actions"><a class="bh-btn" href="/evenements-etudiants">Retour aux événements</a></div>
+            </section>
+
+            <!-- ======= E-MAIL CONFIRMATION (opened from the link in the e-mail: address fragment #verify=...) ======= -->
+            <section class="pe-card pe-state" id="peVerify" aria-labelledby="peVerifyTitle" hidden>
+                <div class="pe-state-icon" id="peVerifyIcon" aria-hidden="true"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                <h2 id="peVerifyTitle" tabindex="-1">Confirmation de votre adresse e-mail…</h2>
+                <p id="peVerifyText">Un instant, nous vérifions votre lien.</p>
+                <div class="pe-state-actions" id="peVerifyActions" hidden>
+                    <a class="bh-btn" href="/evenements-etudiants">Retour aux événements</a>
+                    <a class="bh-btn bh-btn--ghost" href="/proposer-un-evenement">Proposer un événement</a>
+                </div>
+            </section>
+        </div>
+
+        <aside class="pe-aside" aria-label="Informations utiles">
+            <section class="pe-card pe-how">
+                <h2>Comment ça marche ?</h2>
+                <ol class="pe-steps">
+                    <li><span class="pe-step-n" aria-hidden="true">1</span><div><strong>Vous soumettez votre événement</strong><span>En remplissant ce formulaire.</span></div></li>
+                    <li><span class="pe-step-n" aria-hidden="true">2</span><div><strong>Vous confirmez votre e-mail</strong><span>Un lien vous est envoyé : c'est ce qui valide votre demande.</span></div></li>
+                    <li><span class="pe-step-n" aria-hidden="true">3</span><div><strong>Notre équipe l'examine</strong><span>Nous vérifions les informations et la conformité.</span></div></li>
+                    <li><span class="pe-step-n" aria-hidden="true">4</span><div><strong>Il est publié sur RoastMyDorm</strong><span>Une fois approuvé, il est visible par toute la communauté étudiante.</span></div></li>
+                </ol>
+            </section>
+            <section class="pe-card pe-tips">
+                <h2><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Conseils pour une meilleure visibilité</h2>
+                <ul>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Utilisez un titre clair et attractif.</li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ajoutez une affiche de qualité (format vertical ou carré).</li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Renseignez toutes les informations essentielles (date, ville, lieu, inscription).</li>
+                    <li><i class="fa-solid fa-check" aria-hidden="true"></i> Privilégiez une description courte et engageante.</li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<footer class="bh-foot">
+    <div class="bh-foot-inner">
+        <div><a href="/">Accueil</a><a href="/evenements-etudiants">Événements étudiants</a><a href="/casablanca-dorms">Logements</a><a href="/contact">Support</a></div>
+        <div>&copy; 2026 RoastMyDorm</div>
+    </div>
+</footer>
+
+<script src="/js/proposer-evenement.js?v=20261121c"></script>
+</body>
+</html>
