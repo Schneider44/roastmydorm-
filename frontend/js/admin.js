@@ -1,4 +1,4 @@
-﻿/**
+/**
  * RoastMyDorm Admin Dashboard JavaScript
  * Handles all admin dashboard functionality including:
  * - Authentication & session management
@@ -374,6 +374,9 @@ function loadPageData(page) {
       break;
     case 'settings':
       loadSettings();
+      break;
+    case 'beyond':
+      if (window.AdminBeyond) window.AdminBeyond.load();
       break;
   }
 }
@@ -996,6 +999,38 @@ function updateDormsPagination(pagination) {
   document.getElementById('dorms-next').disabled = pagination.current >= pagination.pages;
 }
 
+async function viewDorm(id) {
+  try {
+    const data = await apiRequest(`/admin/dorms/${id}`);
+
+    if (data.success) {
+      const { dorm, reviews, adminHistory } = data.data;
+      const modalBody = document.getElementById('dorm-modal-body');
+      const address = dorm.location?.address || {};
+      const landlord = dorm.landlord;
+
+      modalBody.innerHTML = `
+        <div>
+          <h3>${escapeHtml(dorm.name || 'Unnamed dorm')}</h3>
+          <p>${escapeHtml([address.street, address.city, address.postalCode].filter(Boolean).join(', ') || '-')}</p>
+          <p><strong>Status:</strong> <span class="status-badge ${escapeHtml(dorm.status || '')}">${escapeHtml(dorm.status || '-')}</span></p>
+          <p><strong>Rent:</strong> ${dorm.pricing?.baseRent ? formatCurrency(dorm.pricing.baseRent) : '-'}</p>
+          <p><strong>Landlord:</strong> ${escapeHtml(landlord ? `${landlord.firstName || ''} ${landlord.lastName || ''}`.trim() : '-')}</p>
+          <p><strong>Landlord email:</strong> ${escapeHtml(landlord?.email || '-')}</p>
+          <p><strong>Reviews:</strong> ${reviews?.length || 0}</p>
+          <p><strong>Created:</strong> ${formatDate(dorm.createdAt)}</p>
+          <hr style="margin: 16px 0;">
+          <p><strong>Recent admin actions:</strong> ${adminHistory?.length || 0}</p>
+        </div>
+      `;
+
+      openModal('dorm-modal');
+    }
+  } catch (error) {
+    showToast('Failed to load dorm details', 'error');
+  }
+}
+
 async function approveDorm(id) {
   try {
     await apiRequest(`/admin/dorms/${id}/approve`, 'POST');
@@ -1115,6 +1150,36 @@ function updateReviewsPagination(pagination) {
   document.getElementById('reviews-total-pages').textContent = pagination.pages;
   document.getElementById('reviews-prev').disabled = pagination.current <= 1;
   document.getElementById('reviews-next').disabled = pagination.current >= pagination.pages;
+}
+
+async function viewReview(id) {
+  try {
+    const data = await apiRequest(`/admin/reviews/${id}`);
+
+    if (data.success) {
+      const review = data.data.review || data.data;
+      const modalBody = document.getElementById('review-modal-body');
+
+      modalBody.innerHTML = `
+        <div>
+          <h3>${escapeHtml(review.title || 'Review')}</h3>
+          <p><strong>Dorm:</strong> ${escapeHtml(review.dorm?.name || '-')}</p>
+          <p><strong>Student:</strong> ${escapeHtml(`${review.user?.firstName || ''} ${review.user?.lastName || ''}`.trim() || 'Anonymous')}</p>
+          <p><strong>Rating:</strong> ${escapeHtml(String(review.overallRating ?? '-'))}</p>
+          <p><strong>Status:</strong> ${review.isFlagged ? 'Flagged' : review.isVerified ? 'Verified' : 'Active'}</p>
+          <p><strong>Pros:</strong> ${escapeHtml(review.pros || '-')}</p>
+          <p><strong>Cons:</strong> ${escapeHtml(review.cons || '-')}</p>
+          <p><strong>Created:</strong> ${formatDate(review.createdAt)}</p>
+        </div>
+      `;
+
+      document.getElementById('review-approve-btn').onclick = () => approveReview(id);
+      document.getElementById('review-delete-btn').onclick = () => confirmAction('delete', 'review', id);
+      openModal('review-modal');
+    }
+  } catch (error) {
+    showToast('Failed to load review details', 'error');
+  }
 }
 
 async function approveReview(id) {

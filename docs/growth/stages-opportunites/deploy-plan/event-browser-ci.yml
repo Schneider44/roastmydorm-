@@ -1,0 +1,67 @@
+name: disposable-event-browser-e2e
+
+on:
+  workflow_dispatch:
+
+jobs:
+  event-browser:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      NODE_ENV: test
+      JWT_SECRET: test-only-jwt-secret-not-production
+      JWT_REFRESH_SECRET: test-only-refresh-secret-not-production
+      EVENT_SUBMISSION_ADMIN_EMAIL: equipe@example.test
+      OPPORTUNITY_SUBMISSION_ADMIN_EMAIL: equipe@example.test
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend test dependencies
+        shell: pwsh
+        run: npm.cmd ci --prefix backend
+      - name: Install disposable browser driver
+        shell: pwsh
+        run: npm.cmd install --no-save --ignore-scripts puppeteer-core@24
+      - name: Locate browser
+        shell: pwsh
+        run: |
+          $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+          $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+          if (Test-Path $chrome) { "BROWSER_EXECUTABLE=$chrome" | Out-File -FilePath $env:GITHUB_ENV -Append }
+          elseif (Test-Path $edge) { "BROWSER_EXECUTABLE=$edge" | Out-File -FilePath $env:GITHUB_ENV -Append }
+          else { throw 'No approved local browser executable found' }
+      - name: Run unchanged event harness in disposable environment
+        shell: pwsh
+        run: node docs/growth/stages-opportunites/deploy-plan/event-browser-launcher.cjs docs/growth/proposer-evenement/e2e_full.js
+      - name: Run opportunity harness in disposable environment
+        if: always()
+        shell: pwsh
+        run: |
+          $env:OPPORTUNITY_E2E_PORT = '49201'
+          $output = node docs/growth/stages-opportunites/deploy-plan/event-browser-launcher.cjs docs/growth/proposer-opportunite/e2e_full.js 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | Tee-Object -FilePath docs/growth/proposer-opportunite/results-e2e-full.log
+          if ($exitCode -ne 0) { exit $exitCode }
+      - name: Upload event browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-browser-evidence
+          if-no-files-found: warn
+          path: |
+            docs/growth/proposer-evenement/results-e2e-full.json
+            docs/growth/proposer-evenement/captures/*.png
+      - name: Upload opportunity browser logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opportunity-browser-evidence
+          if-no-files-found: ignore
+          path: docs/growth/proposer-opportunite/results-e2e-full.log

@@ -422,6 +422,7 @@ function safeRoute(path, modulePath) {
 }
 
 // Temporary email diagnostics endpoint — remove after fixing email issue
+/*
 app.get('/api/test-email', async (req, res) => {
   const to = req.query.to || process.env.ADMIN_EMAIL;
   const result = { env: {
@@ -442,6 +443,7 @@ app.get('/api/test-email', async (req, res) => {
   }
   res.json(result);
 });
+*/
 
 safeRoute('/api/auth', './routes/auth');
 safeRoute('/api/auth', './routes/googleAuth');
@@ -486,6 +488,16 @@ safeRoute('/api/verification', './routes/verification');
 
 // Property Submission Routes (landlords)
 safeRoute('/api/property-requests', './routes/propertyRequests');
+
+// Student event discovery and public event submissions. These routes are
+// intentionally separate from the admin router: submissions are public, but
+// moderation remains protected by the admin router below.
+safeRoute('/api/event-submissions', './routes/eventSubmissions');
+safeRoute('/api/events', './routes/events');
+safeRoute('/api/opportunities', './routes/opportunities');
+
+// Public opportunity proposals remain private until verified and approved.
+safeRoute('/api/opportunity-submissions', './routes/opportunitySubmissions');
 
 // Stripe subscription routes (checkout, status, cancel, billing portal)
 safeRoute('/api/stripe', './routes/stripe');
@@ -602,6 +614,10 @@ app.use('/uploads', express.static(
 // Serve frontend static files - see config/staticRoot.js for why this is
 // resolved from one shared function instead of a hardcoded path here.
 const frontendPath = require('./config/staticRoot').resolveStaticRoot();
+
+// Public opportunity submission page. The static server serves the real file;
+// this explicit route preserves the extensionless product URL.
+app.get('/proposer-une-opportunite', (req, res) => res.sendFile(path.join(frontendPath, 'proposer-une-opportunite.html')));
 
 // Startup hygiene: sweep any sitemap.xml.tmp-* file left behind by a
 // process that was killed between writeFileSync and renameSync in a

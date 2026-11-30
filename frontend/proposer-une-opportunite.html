@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposer une opportunité | RoastMyDorm</title>
+  <link rel="stylesheet" href="/css/proposer-opportunite.css">
+</head>
+<body class="op-page">
+  <main class="op-wrap">
+    <h1 id="opTitle">Proposer une opportunité</h1>
+    <p class="op-lead">Partagez une offre de stage, d'emploi, de formation ou de programme. Chaque proposition est vérifiée avant publication.</p>
+    <div id="opMessage" class="op-message" role="status" hidden></div>
+    <form id="opForm" novalidate>
+      <fieldset><legend>Organisation et contact</legend>
+        <label>Organisation *<input name="organizationName" required maxlength="120"></label>
+        <label>Personne de contact<input name="contactName" maxlength="120"></label>
+        <label>E-mail de contact *<input name="contactEmail" type="email" required maxlength="160"></label>
+        <label>Téléphone<input name="contactPhone" maxlength="30"></label>
+      </fieldset>
+      <fieldset><legend>Opportunité</legend>
+        <label>Titre *<input name="title" required maxlength="160"></label>
+        <label>Résumé<textarea name="summary" maxlength="280"></textarea></label>
+        <label>Catégorie *<select name="category" required><option value="">Choisir</option><option value="internship">Stage</option><option value="student_job">Job étudiant</option><option value="scholarship">Bourse</option><option value="training">Formation</option><option value="volunteering">Volontariat</option><option value="exchange">Échange</option><option value="professional">Professionnelle</option></select></label>
+        <label>Type *<select name="opportunityType" required><option value="">Choisir</option><option value="internship">Stage</option><option value="part_time">Temps partiel</option><option value="full_time">Temps plein</option><option value="fixed_term">CDD</option><option value="freelance">Freelance</option><option value="scholarship">Bourse</option><option value="program">Programme</option><option value="volunteer">Bénévolat</option><option value="other">Autre</option></select></label>
+        <label>Ville<select name="city"><option value="">À distance</option><option value="casablanca">Casablanca</option><option value="rabat">Rabat</option><option value="marrakech">Marrakech</option><option value="settat">Settat</option><option value="other">Autre</option></select></label>
+        <label class="check"><input name="remote" type="checkbox"> Travail à distance</label>
+        <label>Description *<textarea name="description" required maxlength="6000" rows="8"></textarea></label>
+        <label>Durée<input name="durationText" maxlength="80" placeholder="Ex. 3 à 6 mois"></label>
+        <label>Lien de candidature https<input name="applicationUrl" type="url" maxlength="500" placeholder="https://..."></label>
+        <label>E-mail de candidature<input name="applicationEmail" type="email" maxlength="160"></label>
+        <label>Date limite<input name="applicationDeadline" type="date"></label>
+      </fieldset>
+      <label class="check"><input name="consent" type="checkbox" required> J'accepte que RoastMyDorm examine cette proposition et me contacte. *</label>
+      <button type="submit">Envoyer la proposition</button>
+    </form>
+  </main>
+  <script src="/js/proposer-une-opportunite.js"></script>
+</body>
+</html>

@@ -12,6 +12,10 @@ const analyticsRouter = require('./analytics');
 const reportsRouter = require('./reports');
 const settingsRouter  = require('./settings');
 const inquiriesRouter = require('./inquiries');
+const eventSubmissionsRouter = require('./eventSubmissions');
+const eventsRouter = require('./events');
+const opportunitiesRouter = require('./opportunities');
+const opportunitySubmissionsRouter = require('./opportunitySubmissions');
 // Admin side of the new admin-mediated housing-request flow. Deliberately
 // the only addition to this file in this deploy - deploy-packaging note,
 // not a source change: everything else in this file is byte-identical to
@@ -194,6 +198,10 @@ router.use('/reports', reportsRouter);
 router.use('/settings', settingsRouter);
 router.use('/inquiries', inquiriesRouter);
 router.use('/housing-requests', housingRequestsRouter);
+router.use('/event-submissions', eventSubmissionsRouter);
+router.use('/events', eventsRouter);
+router.use('/opportunities', opportunitiesRouter);
+router.use('/opportunity-submissions', opportunitySubmissionsRouter);
 
 module.exports = router;
 
