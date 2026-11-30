@@ -4,7 +4,7 @@
   var form = document.getElementById('opForm'); var msg = document.getElementById('opMessage'); var token = '';
   function show(text, type) { msg.hidden = false; msg.textContent = text; msg.className = 'op-message ' + (type || ''); }
   function fields() { var o = {}; new FormData(form).forEach(function (v, k) { if (k !== 'consent') o[k] = v; }); o.remote = form.elements.remote.checked; return o; }
-  function fill(o) { Object.keys(o || {}).forEach(function (k) { if (form.elements[k]) form.elements[k].type === 'checkbox' ? (form.elements[k].checked = !!o[k]) : (form.elements[k].value = o[k] == null ? '' : o[k]); }); form.elements.contactEmail.readOnly = true; }
+  function fill(o) { Object.keys(o || {}).forEach(function (k) { if (form.elements[k]) form.elements[k].type === 'checkbox' ? (form.elements[k].checked = !!o[k]) : (form.elements[k].value = o[k] == null ? '' : o[k]); }); form.elements.contactEmail.readOnly = true; form.elements.consent.checked = true; }
   async function call(path, options) { var r = await fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }, options || {})); var b = await r.json(); if (!r.ok) { var e = new Error(b.message || 'Erreur'); e.fields = b.errors || {}; throw e; } return b; }
   async function loadHash() {
     var h = new URLSearchParams(location.hash.slice(1)); if (h.has('verify')) { try { var r = await call('/opportunity-submissions/verify', { method: 'POST', body: JSON.stringify({ token: h.get('verify') }) }); history.replaceState(null, '', location.pathname); show('Adresse confirmée. Votre proposition est maintenant en attente d’examen.', 'success'); return r; } catch (e) { show(e.message, 'error'); } }
